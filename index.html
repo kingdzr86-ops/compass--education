@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>指南针教育 · COMPASS EDUCATION</title>
+  <title>指南针教育 · COMPASS EDUCATION 3D</title>
   <style>
     * {
       box-sizing: border-box;
@@ -50,11 +50,10 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding: 28px 20px 48px;
+      padding: 24px 20px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      perspective: 1200px;
     }
 
     .brand-header {
@@ -66,17 +65,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1.5px solid rgba(255, 255, 255, 0.75);
       background: rgba(255, 255, 255, 0.14);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       box-shadow: 0 6px 18px rgba(110, 25, 0, 0.25);
     }
 
     .brand-title {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 3px;
       text-shadow: 0 4px 16px rgba(115, 28, 0, 0.35);
@@ -84,69 +83,68 @@
 
     .brand-sub {
       font-size: 11px;
-      letter-spacing: 2.4px;
+      letter-spacing: 2.2px;
       opacity: 0.9;
       margin-top: 3px;
     }
 
     .pill {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 6px 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.38);
       font-size: 13px;
-      letter-spacing: 0.5px;
       backdrop-filter: blur(6px);
     }
 
     .stage-en {
-      margin-top: 20px;
+      margin-top: 16px;
       font-size: 11px;
       letter-spacing: 2.6px;
       opacity: 0.85;
     }
 
     .active-heading {
-      margin-top: 4px;
-      font-size: 40px;
+      margin-top: 2px;
+      font-size: 38px;
       font-weight: 900;
       letter-spacing: 6px;
       text-shadow: 0 8px 24px rgba(105, 22, 0, 0.42);
     }
 
+    /* 3D 画布舞台 */
     .hero-box {
       position: relative;
-      width: 268px;
-      height: 268px;
-      margin: 14px auto 18px;
+      width: 280px;
+      height: 280px;
+      margin: 8px auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-style: preserve-3d;
     }
 
     .orbit-ring {
       position: absolute;
-      width: 248px;
-      height: 248px;
+      width: 250px;
+      height: 250px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       box-shadow:
-        0 0 44px rgba(255, 214, 166, 0.36),
-        inset 0 0 28px rgba(255, 255, 255, 0.18);
+        0 0 44px rgba(255, 214, 166, 0.32),
+        inset 0 0 28px rgba(255, 255, 255, 0.14);
       pointer-events: none;
     }
 
     .orbit-ring-outer {
       position: absolute;
-      width: 266px;
-      height: 266px;
+      width: 272px;
+      height: 272px;
       border-radius: 50%;
       border: 1px dashed rgba(255, 255, 255, 0.32);
       pointer-events: none;
-      animation: ringSpin 22s linear infinite;
+      animation: ringSpin 24s linear infinite;
     }
 
     @keyframes ringSpin {
@@ -154,82 +152,38 @@
       to { transform: rotate(360deg); }
     }
 
-    .hero-img {
-      width: 232px;
-      height: 232px;
-      object-fit: contain;
-      border-radius: 26px;
-      filter: drop-shadow(0 18px 26px rgba(90, 18, 0, 0.45));
-      transform-style: preserve-3d;
-      animation: modelRotateIdle 6.5s ease-in-out infinite;
+    #three-canvas {
+      width: 280px;
+      height: 280px;
+      display: block;
+      cursor: grab;
+      touch-action: none; /* 防止拖拽旋转时触发页面上下滚动 */
+      z-index: 2;
     }
 
-    @keyframes modelRotateIdle {
-      0%, 100% {
-        transform: rotateY(-14deg) rotateX(4deg) scale(1);
-      }
-      50% {
-        transform: rotateY(14deg) rotateX(-3deg) scale(1.035);
-      }
+    #three-canvas:active {
+      cursor: grabbing;
     }
 
-    .spin-out-left {
-      animation: modelOutLeft 0.3s ease-in forwards !important;
+    .drag-tip {
+      font-size: 11px;
+      opacity: 0.78;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
     }
 
-    .spin-out-right {
-      animation: modelOutRight 0.3s ease-in forwards !important;
-    }
-
-    .spin-in {
-      animation: modelIn 0.44s var(--ease-expo) forwards !important;
-    }
-
-    @keyframes modelOutLeft {
-      0% {
-        opacity: 1;
-        transform: rotateY(0deg) translateX(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: rotateY(-88deg) translateX(-42px) scale(0.8);
-      }
-    }
-
-    @keyframes modelOutRight {
-      0% {
-        opacity: 1;
-        transform: rotateY(0deg) translateX(0) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: rotateY(88deg) translateX(42px) scale(0.8);
-      }
-    }
-
-    @keyframes modelIn {
-      0% {
-        opacity: 0;
-        transform: rotateY(70deg) scale(0.82);
-      }
-      100% {
-        opacity: 1;
-        transform: rotateY(0deg) scale(1);
-      }
-    }
-
+    /* 左右双模块切换 */
     .side-row {
       width: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 4px;
+      gap: 14px;
     }
 
     .side-card {
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 14px 10px;
       text-align: center;
       cursor: pointer;
@@ -241,34 +195,17 @@
       background: rgba(255, 255, 255, 0.24);
     }
 
-    .side-circle {
-      width: 96px;
-      height: 96px;
+    .side-icon {
+      width: 52px;
+      height: 52px;
       margin: 0 auto 8px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      perspective: 640px;
-    }
-
-    .side-card.ring-accent .side-circle {
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
-    }
-
-    .side-img {
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      transform: rotateY(-12deg);
-      transition: transform 0.35s var(--ease-expo);
-    }
-
-    .side-card:hover .side-img {
-      transform: rotateY(14deg) scale(1.06);
+      font-size: 24px;
     }
 
     .side-name {
@@ -278,7 +215,7 @@
 
     .side-en {
       font-size: 10px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       opacity: 0.85;
       margin-top: 2px;
     }
@@ -290,7 +227,7 @@
     }
 
     .cta-btn {
-      margin-top: 24px;
+      margin-top: 22px;
       padding: 13px 40px;
       border: none;
       border-radius: 999px;
@@ -301,7 +238,6 @@
       letter-spacing: 1px;
       box-shadow: 0 10px 24px rgba(100, 20, 0, 0.35);
       cursor: pointer;
-      transition: transform 0.18s ease;
     }
 
     .cta-btn:active {
@@ -309,12 +245,13 @@
     }
 
     .footer-note {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 12px;
       opacity: 0.82;
       letter-spacing: 0.8px;
     }
 
+    /* 规划弹窗 */
     .modal-mask {
       position: fixed;
       inset: 0;
@@ -376,11 +313,6 @@
       outline: none;
     }
 
-    .form-group input:focus,
-    .form-group select:focus {
-      border-color: var(--orange-main);
-    }
-
     .submit-btn {
       width: 100%;
       padding: 11px 20px;
@@ -437,26 +369,23 @@
     <div class="hero-box">
       <div class="orbit-ring-outer"></div>
       <div class="orbit-ring"></div>
-      <img id="heroImg" class="hero-img" src="images/shengxue.png" alt="升学" />
+      <canvas id="three-canvas"></canvas>
     </div>
+    <div class="drag-tip">👆 左右滑动模型可 360° 旋转查看</div>
 
     <div class="side-row">
-      <div class="side-card" id="leftCard" onclick="switchModule('left')">
-        <div class="side-circle">
-          <img id="leftImg" class="side-img" src="images/jiuye.png" alt="就业" />
-        </div>
+      <div class="side-card" onclick="switchModule('left')">
+        <div class="side-icon" id="leftIcon">🏢</div>
         <div class="side-name" id="leftName">就业</div>
         <div class="side-en" id="leftEn">CAREER</div>
-        <div class="side-hint">点击旋转切换</div>
+        <div class="side-hint">点击切换 3D 模型</div>
       </div>
 
-      <div class="side-card ring-accent" id="rightCard" onclick="switchModule('right')">
-        <div class="side-circle">
-          <img id="rightImg" class="side-img" src="images/jiaoyu.png" alt="教育" />
-        </div>
+      <div class="side-card" onclick="switchModule('right')">
+        <div class="side-icon" id="rightIcon">🎓</div>
         <div class="side-name" id="rightName">教育</div>
         <div class="side-en" id="rightEn">ACADEMICS</div>
-        <div class="side-hint">点击旋转切换</div>
+        <div class="side-hint">点击切换 3D 模型</div>
       </div>
     </div>
 
@@ -466,7 +395,7 @@
 
   <div class="modal-mask" id="planModal" onclick="closeModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 id="modalTitle">8-35 岁升学与就业定制规划</h3>
+      <h3>8-35 岁升学与就业定制规划</h3>
       <p id="modalDesc">当前聚焦「升学」板块：涵盖升学路径评估、院校择校指导与阶段成长规划。</p>
 
       <div class="success-tip" id="successTip">
@@ -497,41 +426,270 @@
     </div>
   </div>
 
+  <!-- 引入 Three.js -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
     const modules = {
       shengxue: {
-        key: 'shengxue',
         name: '升学',
         en: 'EDUCATION PATHWAY',
-        img: 'images/shengxue.png',
+        icon: '🏛️',
         desc: '当前聚焦「升学」板块：围绕学业跃迁与升学路径设计，提供分阶段规划方案。'
       },
       jiuye: {
-        key: 'jiuye',
         name: '就业',
         en: 'CAREER',
-        img: 'images/jiuye.png',
+        icon: '🏢',
         desc: '当前聚焦「就业」板块：面向求职与职业发展，提供岗位匹配、能力提升与求职辅导。'
       },
       jiaoyu: {
-        key: 'jiaoyu',
         name: '教育',
         en: 'ACADEMICS',
-        img: 'images/jiaoyu.png',
+        icon: '🎓',
         desc: '当前聚焦「教育」板块：覆盖 8-35 岁基础筑基与综合素养成长体系。'
       }
     };
 
     let currentKey = 'shengxue';
     let sideKeys = ['jiuye', 'jiaoyu'];
-    let isAnimating = false;
 
-    function syncStageSelect(name) {
-      const sel = document.getElementById('userStage');
-      if (sel) sel.value = name;
+    /* ================= Three.js 场景搭建 ================= */
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(280, 280);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    camera.position.set(0, 1.4, 7.2);
+    camera.lookAt(0, 0.1, 0);
+
+    // 柔和白模棚拍灯光
+    const ambientLight = new THREE.AmbientLight(0xfff5eb, 0.85);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    keyLight.position.set(4, 7, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffb070, 0.75);
+    rimLight.position.set(-5, 3, -4);
+    scene.add(rimLight);
+
+    // 统一白模哑光材质
+    const clayMat = new THREE.MeshStandardMaterial({
+      color: 0xf7f5f2,
+      roughness: 0.42,
+      metalness: 0.05
+    });
+    const accentMat = new THREE.MeshStandardMaterial({
+      color: 0xffe4cc,
+      roughness: 0.35,
+      metalness: 0.1
+    });
+
+    // 1. 升学：中式牌坊 + 飘浮书页
+    function createShengxueModel() {
+      const group = new THREE.Group();
+      const pillarGeo = new THREE.CylinderGeometry(0.14, 0.17, 2.3, 16);
+      const baseGeo = new THREE.BoxGeometry(0.45, 0.24, 0.45);
+
+      [-1.15, -0.45, 0.45, 1.15].forEach((x, idx) => {
+        const hScale = (idx === 1 || idx === 2) ? 1.12 : 0.88;
+        const p = new THREE.Mesh(pillarGeo, clayMat);
+        p.scale.y = hScale;
+        p.position.set(x, (hScale - 1) * 0.5, 0);
+        group.add(p);
+
+        const b = new THREE.Mesh(baseGeo, clayMat);
+        b.position.set(x, -1.15, 0);
+        group.add(b);
+      });
+
+      // 横梁与匾额
+      const beamMain = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 0.28), clayMat);
+      beamMain.position.set(0, 0.85, 0);
+      group.add(beamMain);
+
+      const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.38, 0.22), accentMat);
+      plaque.position.set(0, 1.15, 0);
+      group.add(plaque);
+
+      // 主屋顶与侧屋顶
+      const roofMain = new THREE.Mesh(new THREE.ConeGeometry(1.15, 0.52, 4), clayMat);
+      roofMain.rotation.y = Math.PI / 4;
+      roofMain.scale.set(1.25, 1, 0.55);
+      roofMain.position.set(0, 1.62, 0);
+      group.add(roofMain);
+
+      [-0.95, 0.95].forEach((x) => {
+        const sideRoof = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.36, 4), clayMat);
+        sideRoof.rotation.y = Math.PI / 4;
+        sideRoof.scale.set(1.15, 1, 0.55);
+        sideRoof.position.set(x, 1.12, 0);
+        group.add(sideRoof);
+      });
+
+      // 飘浮书页
+      const bookGeo = new THREE.BoxGeometry(0.42, 0.04, 0.28);
+      const bookPos = [
+        [0.1, -0.2, 0.55, 0.3],
+        [-0.75, 0.15, 0.45, -0.4],
+        [0.82, -0.45, -0.35, 0.5],
+        [-0.25, -0.65, -0.45, -0.2]
+      ];
+      bookPos.forEach(([x, y, z, r]) => {
+        const book = new THREE.Mesh(bookGeo, accentMat);
+        book.position.set(x, y, z);
+        book.rotation.set(r, r * 1.5, r);
+        group.add(book);
+      });
+
+      group.position.y = -0.1;
+      return group;
     }
 
-    function renderView() {
+    // 2. 就业：摩天楼群 + 盘旋上升丝带
+    function createJiuyeModel() {
+      const group = new THREE.Group();
+      const towers = [
+        [0, 0, 0, 0.65, 2.3],
+        [-0.65, -0.35, 0.35, 0.48, 1.6],
+        [0.65, -0.45, 0.3, 0.45, 1.4],
+        [-0.45, -0.5, -0.55, 0.5, 1.3],
+        [0.5, -0.25, -0.5, 0.52, 1.8]
+      ];
+      towers.forEach(([x, y, z, w, h]) => {
+        const t = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), clayMat);
+        t.position.set(x, y, z);
+        group.add(t);
+      });
+
+      // 螺旋上升丝带
+      const points = [];
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40;
+        const angle = t * Math.PI * 3.2;
+        const radius = 1.15 - t * 0.45;
+        points.push(new THREE.Vector3(
+          Math.cos(angle) * radius,
+          -1.05 + t * 2.45,
+          Math.sin(angle) * radius
+        ));
+      }
+      const curve = new THREE.CatmullRomCurve3(points);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.08, 12, false), accentMat);
+      group.add(tube);
+
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.38, 0.18, 32), clayMat);
+      base.position.y = -1.2;
+      group.add(base);
+
+      return group;
+    }
+
+    // 3. 教育：悬浮学士帽 + 卷轴 + 阶梯基座
+    function createJiaoyuModel() {
+      const group = new THREE.Group();
+
+      // 阶梯基座
+      const step1 = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.32, 0.22, 32), clayMat);
+      step1.position.y = -1.1;
+      group.add(step1);
+
+      const step2 = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.98, 0.22, 32), clayMat);
+      step2.position.y = -0.88;
+      group.add(step2);
+
+      // 立体卷轴
+      const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.35, 24), accentMat);
+      scroll.rotation.z = Math.PI / 2;
+      scroll.rotation.y = 0.35;
+      scroll.position.set(0, -0.45, 0.15);
+      group.add(scroll);
+
+      // 学士帽（底座 + 菱形帽顶 + 流苏）
+      const capBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 0.45, 24), clayMat);
+      capBase.position.y = 0.55;
+      group.add(capBase);
+
+      const capTop = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.1, 1.65), clayMat);
+      capTop.position.y = 0.82;
+      capTop.rotation.y = Math.PI / 4;
+      capTop.rotation.z = -0.12;
+      group.add(capTop);
+
+      const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.08, 0.65, 12), accentMat);
+      tassel.position.set(0.85, 0.45, 0.35);
+      group.add(tassel);
+
+      return group;
+    }
+
+    const modelMap = {
+      shengxue: createShengxueModel(),
+      jiuye: createJiuyeModel(),
+      jiaoyu: createJiaoyuModel()
+    };
+
+    const rootGroup = new THREE.Group();
+    scene.add(rootGroup);
+
+    let activeModel = modelMap[currentKey];
+    rootGroup.add(activeModel);
+
+    /* ================= 手势拖拽旋转 + 惯性 ================= */
+    let isDragging = false;
+    let prevX = 0;
+    let rotVelocity = 0.008;
+    let targetScale = 1;
+    let currentScale = 1;
+
+    function onPointerDown(e) {
+      isDragging = true;
+      prevX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+    }
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
+      const deltaX = clientX - prevX;
+      prevX = clientX;
+      rotVelocity = deltaX * 0.012;
+      rootGroup.rotation.y += rotVelocity;
+    }
+    function onPointerUp() {
+      isDragging = false;
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+
+    /* ================= 动画循环 ================= */
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // 自动缓慢自转 + 拖拽惯性衰减
+      if (!isDragging) {
+        rootGroup.rotation.y += rotVelocity;
+        rotVelocity += (0.007 - rotVelocity) * 0.05;
+      }
+
+      // 悬浮呼吸感
+      rootGroup.position.y = Math.sin(t * 2.2) * 0.08;
+
+      // 切换缩放过渡
+      currentScale += (targetScale - currentScale) * 0.16;
+      rootGroup.scale.setScalar(currentScale);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    /* ================= 界面切换与弹窗 ================= */
+    function renderUI() {
       const cur = modules[currentKey];
       const left = modules[sideKeys[0]];
       const right = modules[sideKeys[1]];
@@ -539,46 +697,37 @@
       document.getElementById('stageEn').textContent = cur.en;
       document.getElementById('activeHeading').textContent = cur.name;
 
-      const heroImg = document.getElementById('heroImg');
-      heroImg.src = cur.img;
-      heroImg.alt = cur.name;
-
-      document.getElementById('leftImg').src = left.img;
+      document.getElementById('leftIcon').textContent = left.icon;
       document.getElementById('leftName').textContent = left.name;
       document.getElementById('leftEn').textContent = left.en;
 
-      document.getElementById('rightImg').src = right.img;
+      document.getElementById('rightIcon').textContent = right.icon;
       document.getElementById('rightName').textContent = right.name;
       document.getElementById('rightEn').textContent = right.en;
 
       document.getElementById('modalDesc').textContent = cur.desc;
-      syncStageSelect(cur.name);
+      document.getElementById('userStage').value = cur.name;
     }
 
     function switchModule(side) {
-      if (isAnimating) return;
-      isAnimating = true;
-
-      const heroImg = document.getElementById('heroImg');
       const prevKey = currentKey;
       const pickedKey = side === 'left' ? sideKeys[0] : sideKeys[1];
 
-      heroImg.classList.remove('spin-in');
-      heroImg.classList.add(side === 'left' ? 'spin-out-left' : 'spin-out-right');
+      // 缩小 + 快速旋转切出
+      targetScale = 0.05;
+      rotVelocity = side === 'left' ? -0.18 : 0.18;
 
       setTimeout(() => {
+        rootGroup.remove(activeModel);
         currentKey = pickedKey;
         sideKeys = side === 'left' ? [prevKey, sideKeys[1]] : [sideKeys[0], prevKey];
-        renderView();
+        activeModel = modelMap[currentKey];
+        rootGroup.add(activeModel);
+        renderUI();
 
-        heroImg.classList.remove('spin-out-left', 'spin-out-right');
-        heroImg.classList.add('spin-in');
-
-        setTimeout(() => {
-          heroImg.classList.remove('spin-in');
-          isAnimating = false;
-        }, 440);
-      }, 290);
+        // 弹回放大
+        targetScale = 1;
+      }, 180);
     }
 
     function openModal() {
@@ -598,10 +747,10 @@
       document.getElementById('planForm').style.display = 'none';
       document.getElementById('successTip').classList.add('show');
       e.target.reset();
-      syncStageSelect(modules[currentKey].name);
+      document.getElementById('userStage').value = modules[currentKey].name;
     }
 
-    renderView();
+    renderUI();
   </script>
 </body>
 </html>
