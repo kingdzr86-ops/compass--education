@@ -1,0 +1,1495 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>指南针教育 COMPASS EDUCATION | 升学就业有难处 找指南针解难处</title>
+  <style>
+    :root {
+      --orange-deep: #d3420e;
+      --orange-main: #eb5e1b;
+      --orange-bright: #f77d2c;
+      --white-pure: #ffffff;
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #e85a19;
+      color: var(--white-pure);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ==================== 首屏主视觉舞台（100%还原视频画面、配色与动效） ==================== */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(18px + env(safe-area-inset-top)) clamp(14px, 4vw, 48px) calc(42px + env(safe-area-inset-bottom));
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 198, 132, 0.8) 0%, rgba(246, 122, 42, 0.36) 35%, rgba(211, 66, 14, 0) 68%),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 240, 226, 0.9) 0%, rgba(248, 182, 136, 0.45) 30%, rgba(235, 94, 27, 0) 64%),
+        linear-gradient(155deg, #d4430f 0%, #ea5d1a 46%, #f47829 78%, #e25315 100%);
+      user-select: none;
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 底部左右立体云海光晕 */
+    .ambient-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .cloud-cluster {
+      position: absolute;
+      bottom: -4%;
+      width: 46%;
+      height: 29%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 60%, rgba(255, 250, 245, 0.88) 0%, rgba(255, 224, 198, 0.48) 45%, rgba(255, 224, 198, 0) 72%),
+        radial-gradient(circle at 70% 70%, rgba(255, 246, 238, 0.78) 0%, rgba(255, 212, 180, 0.36) 50%, rgba(255, 212, 180, 0) 76%);
+      filter: blur(14px);
+      animation: cloudFloat 9s ease-in-out infinite alternate;
+    }
+
+    .cloud-cluster.left { left: -8%; }
+    .cloud-cluster.right { right: -8%; animation-delay: -4.5s; }
+
+    @keyframes cloudFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(14px, -8px, 0) scale(1.04); }
+    }
+
+    /* 顶部品牌 Logo 与标语 */
+    .brand-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .brand-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compass-star-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.65));
+      animation: starBreath 4s ease-in-out infinite;
+    }
+
+    @keyframes starBreath {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.07) rotate(5deg); }
+    }
+
+    .brand-name-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+
+    .brand-cn {
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--white-pure);
+      text-shadow: 0 2px 10px rgba(168, 42, 4, 0.35);
+    }
+
+    .brand-en {
+      font-size: clamp(9px, 0.9vw, 11px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 2px;
+    }
+
+    .slogan-pill {
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.24) 50%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: clamp(12px, 1.15vw, 15px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--white-pure);
+      box-shadow: 0 4px 16px rgba(175, 44, 6, 0.22);
+    }
+
+    /* 中央三大模块交互舞台 */
+    .stage-arena {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      max-width: 1220px;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr minmax(300px, 500px) 1fr;
+      align-items: center;
+      justify-items: center;
+      gap: 12px;
+      margin: 4px 0;
+    }
+
+    /* 左右侧圆形白框浮雕模块 */
+    .side-orb-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      z-index: 9;
+      transition: transform 0.4s var(--ease-expo);
+    }
+
+    .side-orb-slot:hover {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .side-orb-slot:active {
+      transform: scale(0.95);
+    }
+
+    .orb-ring-wrapper {
+      position: relative;
+      width: clamp(126px, 14.5vw, 186px);
+      height: clamp(126px, 14.5vw, 186px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 62%, rgba(255, 255, 255, 0.26) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 28px rgba(255, 255, 255, 0.45),
+        inset 0 0 24px rgba(255, 255, 255, 0.38),
+        0 14px 30px rgba(176, 46, 6, 0.26);
+      animation: orbFloat 5s ease-in-out infinite;
+    }
+
+    .side-orb-slot.right .orb-ring-wrapper {
+      animation-delay: -2.5s;
+    }
+
+    .orb-ring-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.48);
+      animation: spinSlow 20s linear infinite;
+      pointer-events: none;
+    }
+
+    .orb-ring-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      pointer-events: none;
+    }
+
+    .orb-burst-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 26px #ffffff, inset 0 0 18px #ffffff;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .orb-burst-ring.bursting {
+      animation: orbHaloBurst 0.72s var(--ease-expo) forwards;
+    }
+
+    @keyframes orbHaloBurst {
+      0% { opacity: 1; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.48); }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orb-sculpture-box {
+      width: 82%;
+      height: 82%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.22s ease, transform 0.35s var(--ease-expo);
+    }
+
+    /* 高清 3D 透明图层通用渲染样式 */
+    .sculpture-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 22px rgba(162, 42, 4, 0.36));
+      pointer-events: none;
+    }
+
+    .orb-sculpture-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .orb-label-group {
+      margin-top: 10px;
+      text-align: center;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-expo);
+    }
+
+    .orb-title-cn {
+      font-size: clamp(19px, 1.9vw, 25px);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--white-pure);
+      text-shadow: 0 2px 10px rgba(168, 42, 4, 0.4);
+    }
+
+    .orb-title-en {
+      font-size: clamp(9px, 0.85vw, 11px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 1px;
+    }
+
+    .orb-hint-badge {
+      margin-top: 3px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* 中央核心主舞台 */
+    .center-hero-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .center-heading {
+      text-align: center;
+      margin-bottom: clamp(2px, 0.8vh, 10px);
+      z-index: 6;
+      transition: opacity 0.28s ease, transform 0.45s var(--ease-expo);
+    }
+
+    .center-kicker {
+      font-size: clamp(11px, 1.05vw, 14px);
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.92);
+      text-transform: uppercase;
+    }
+
+    .center-main-title {
+      font-size: clamp(44px, 5.6vw, 74px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      line-height: 1.06;
+      color: var(--white-pure);
+      text-shadow:
+        0 6px 24px rgba(179, 44, 4, 0.38),
+        0 0 36px rgba(255, 255, 255, 0.35);
+      margin-right: -0.14em;
+    }
+
+    /* 3D雕塑与同心光环圆台 */
+    .pedestal-stage {
+      position: relative;
+      width: clamp(275px, 35vw, 460px);
+      height: clamp(245px, 31vw, 395px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .center-sculpture-holder {
+      position: relative;
+      z-index: 5;
+      width: 92%;
+      height: 92%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-12px);
+      animation: heroSculptureFloat 5.4s ease-in-out infinite;
+      transition: opacity 0.22s ease;
+    }
+
+    .center-sculpture-holder svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    @keyframes heroSculptureFloat {
+      0%, 100% { transform: translateY(-12px); }
+      50% { transform: translateY(-21px); }
+    }
+
+    /* 底部白色发光同心圆台 */
+    .pedestal-rings {
+      position: absolute;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      height: 34%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .dais-ellipse {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+    }
+
+    .dais-1 {
+      width: 66%;
+      height: 54%;
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.98) 0%, rgba(255, 238, 224, 0.82) 68%, rgba(255, 255, 255, 0.25) 100%);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.9);
+    }
+
+    .dais-2 {
+      width: 84%;
+      height: 74%;
+      border: 2px solid rgba(255, 255, 255, 0.82);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.24) 40%, rgba(255, 255, 255, 0.45) 100%);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.56);
+      animation: daisPulse 3.6s ease-in-out infinite;
+    }
+
+    .dais-3 {
+      width: 102%;
+      height: 94%;
+      border: 1.5px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 0 32px rgba(255, 224, 192, 0.6);
+      animation: daisPulse 3.6s ease-in-out infinite reverse;
+    }
+
+    @keyframes daisPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.92; }
+      50% { transform: translate(-50%, -50%) scale(1.035); opacity: 1; }
+    }
+
+    /* 切换时的白色流光漩涡环 */
+    .swap-vortex-ring {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 108%;
+      height: 46%;
+      transform: translate(-50%, -50%) scale(0.65);
+      border-radius: 50%;
+      border: 3.5px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 0 38px rgba(255, 255, 255, 0.98), inset 0 0 28px rgba(255, 255, 255, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .swap-vortex-ring.active {
+      animation: vortexBurst 0.78s var(--ease-expo) forwards;
+    }
+
+    @keyframes vortexBurst {
+      0% { opacity: 0.98; transform: translate(-50%, -50%) scale(0.58) rotate(0deg); }
+      55% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1.36) rotate(22deg); }
+    }
+
+    /* 弧线飞行替身层 */
+    .fly-ghost {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      transform-origin: center center;
+      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.9));
+    }
+
+    .fly-ghost svg,
+    .fly-ghost img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .is-hidden-during-flight {
+      opacity: 0 !important;
+    }
+
+    .heading-swapping {
+      opacity: 0;
+      transform: translateY(10px) scale(0.92);
+    }
+
+    /* 底部主行动按钮 */
+    .hero-footer-cta {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-primary-btn {
+      appearance: none;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 13px 46px;
+      border-radius: 10px;
+      background: var(--white-pure);
+      color: var(--orange-deep);
+      font-size: clamp(16px, 1.4vw, 19px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      margin-right: -0.14em;
+      box-shadow:
+        0 10px 28px rgba(168, 41, 4, 0.34),
+        0 0 0 4px rgba(255, 255, 255, 0.25);
+      transition: transform 0.28s var(--ease-expo), box-shadow 0.28s ease;
+    }
+
+    .cta-primary-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .cta-primary-btn:active {
+      transform: scale(0.97);
+    }
+
+    .scroll-cue {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.84);
+      text-decoration: none;
+    }
+
+    /* ==================== 下方品牌官方宣传延展板块 ==================== */
+    .brand-sections {
+      position: relative;
+      background: linear-gradient(180deg, #e75918 0%, #d94811 50%, #c83d0b 100%);
+      padding: 68px clamp(18px, 5vw, 64px) 64px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .section-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.2vw, 38px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .section-desc {
+      margin-top: 10px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    .closed-loop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .loop-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.09) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      border-radius: 22px;
+      padding: 30px 24px;
+      box-shadow: 0 16px 36px rgba(152, 34, 3, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .loop-card-icon {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.32);
+      padding: 12px;
+    }
+
+    .loop-card-icon svg,
+    .loop-card-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .loop-card-age {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--white-pure);
+      color: var(--orange-deep);
+      margin-bottom: 10px;
+    }
+
+    .loop-card h3 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .loop-card p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .loop-card-btn {
+      margin-top: auto;
+      padding: 9px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--white-pure);
+      background: transparent;
+      color: var(--white-pure);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+
+    .loop-card-btn:hover {
+      background: var(--white-pure);
+      color: var(--orange-deep);
+    }
+
+    .official-footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ==================== 「立即规划」弹窗 ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(124, 28, 2, 0.64);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .plan-modal {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, #f26822 0%, #dc4a12 100%);
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 24px 60px rgba(120, 24, 2, 0.55);
+      padding: 28px 24px;
+      position: relative;
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.35s var(--ease-expo);
+    }
+
+    .modal-backdrop.open .plan-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white-pure);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
+    .stage-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stage-pill-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white-pure);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stage-pill-btn.active {
+      background: var(--white-pure);
+      color: var(--orange-deep);
+      border-color: var(--white-pure);
+    }
+
+    .form-field {
+      margin-bottom: 13px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.97);
+      color: #5c1c05;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .modal-submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      background: var(--white-pure);
+      color: var(--orange-deep);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 16px 8px 6px;
+    }
+
+    /* ==================== 手机端响应式适配 ==================== */
+    @media (max-width: 860px) {
+      .hero-stage {
+        padding-top: calc(14px + env(safe-area-inset-top));
+        padding-bottom: calc(36px + env(safe-area-inset-bottom));
+      }
+
+      .stage-arena {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 6px;
+        column-gap: 14px;
+      }
+
+      .center-hero-slot {
+        grid-column: 1 / 3;
+        grid-row: 1;
+      }
+
+      .side-orb-slot.left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .side-orb-slot.right {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .pedestal-stage {
+        width: min(76vw, 315px);
+        height: min(62vw, 258px);
+      }
+
+      .orb-ring-wrapper {
+        width: 108px;
+        height: 108px;
+      }
+
+      .orb-label-group {
+        margin-top: 6px;
+      }
+
+      .orb-title-cn {
+        font-size: 17px;
+      }
+
+      .closed-loop-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 首屏主视觉 ==================== -->
+  <section class="hero-stage" id="heroStage">
+    <canvas id="fx-canvas"></canvas>
+
+    <div class="ambient-clouds">
+      <div class="cloud-cluster left"></div>
+      <div class="cloud-cluster right"></div>
+    </div>
+
+    <!-- 顶部四角星指南针Logo + 品牌名 + 标语横幅 -->
+    <header class="brand-header">
+      <div class="brand-logo-row">
+        <svg class="compass-star-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="22" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+          <path d="M32 3 L37.5 26.5 L61 32 L37.5 37.5 L32 61 L26.5 37.5 L3 32 L26.5 26.5 Z" fill="#FFFFFF" />
+          <path d="M20 20 L28 28 M44 20 L36 28 M20 44 L28 36 M44 44 L36 36" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <div class="brand-name-group">
+          <span class="brand-cn">指南针教育</span>
+          <span class="brand-en">COMPASS EDUCATION</span>
+        </div>
+      </div>
+      <div class="slogan-pill">升学就业有难处 找指南针解难处</div>
+    </header>
+
+    <!-- 三大模块交互舞台 -->
+    <main class="stage-arena" id="stageArena">
+      <!-- 左侧白框圆形模块 -->
+      <div class="side-orb-slot left" id="leftSlot" role="button" tabindex="0" aria-label="切换左侧板块到中央舞台">
+        <div class="orb-ring-wrapper">
+          <div class="orb-burst-ring" id="leftBurst"></div>
+          <div class="orb-sculpture-box" id="leftSculpture"></div>
+        </div>
+        <div class="orb-label-group">
+          <div class="orb-title-cn" id="leftTitleCn">就业</div>
+          <div class="orb-title-en" id="leftTitleEn">CAREER</div>
+          <div class="orb-hint-badge">点击切换主视角</div>
+        </div>
+      </div>
+
+      <!-- 中央主雕塑圆台 -->
+      <div class="center-hero-slot" id="centerSlot">
+        <div class="center-heading" id="centerHeading">
+          <div class="center-kicker" id="centerKicker">EDUCATION PATHWAY</div>
+          <h1 class="center-main-title" id="centerTitleCn">升学</h1>
+        </div>
+
+        <div class="pedestal-stage">
+          <div class="swap-vortex-ring" id="vortexRing"></div>
+          <div class="center-sculpture-holder" id="centerSculpture"></div>
+          <div class="pedestal-rings">
+            <div class="dais-ellipse dais-3"></div>
+            <div class="dais-ellipse dais-2"></div>
+            <div class="dais-ellipse dais-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧白框圆形模块 -->
+      <div class="side-orb-slot right" id="rightSlot" role="button" tabindex="0" aria-label="切换右侧板块到中央舞台">
+        <div class="orb-ring-wrapper">
+          <div class="orb-burst-ring" id="rightBurst"></div>
+          <div class="orb-sculpture-box" id="rightSculpture"></div>
+        </div>
+        <div class="orb-label-group">
+          <div class="orb-title-cn" id="rightTitleCn">教育</div>
+          <div class="orb-title-en" id="rightTitleEn">ACADEMICS</div>
+          <div class="orb-hint-badge">点击切换主视角</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 底部白色「立即规划」主按钮 -->
+    <div class="hero-footer-cta">
+      <button type="button" class="cta-primary-btn" id="openPlanBtn">立即规划</button>
+      <a href="#brand-overview" class="scroll-cue">向下探索 8-35 岁全周期闭环 ↓</a>
+    </div>
+  </section>
+
+  <!-- ==================== 品牌宣传官方内容板块 ==================== -->
+  <section class="brand-sections" id="brand-overview">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-tag">8-35 YEARS CLOSED-LOOP SYSTEM</span>
+        <h2 class="section-title">指南针教育 · 全周期升学就业闭环体系</h2>
+        <p class="section-desc">聚焦8至35岁核心成长阶段，打通学业筑基、名校升学跃迁与优质央国企就业全链路，用结果导向的一站式规划化解每一步关键抉择难题。</p>
+      </div>
+
+      <div class="closed-loop-grid">
+        <article class="loop-card">
+          <div class="loop-card-icon" id="cardIconJiaoyu"></div>
+          <span class="loop-card-age">8 - 18 岁 · 教育筑基</span>
+          <h3>教育 · ACADEMICS</h3>
+          <p>构建科学学习方法与生涯认知启蒙，精准匹配学业潜能与长期发展方向，让每一次努力都指向清晰目标。</p>
+          <button type="button" class="loop-card-btn" data-plan-stage="教育筑基规划">定制学业方案</button>
+        </article>
+
+        <article class="loop-card">
+          <div class="loop-card-icon" id="cardIconShengxue"></div>
+          <span class="loop-card-age">18 - 25 岁 · 升学跃迁</span>
+          <h3>升学 · PATHWAY</h3>
+          <p>覆盖高考志愿、考研保研、中外合作与海外名校升学路径，打通学历跃升通道，稳握理想录取通知书。</p>
+          <button type="button" class="loop-card-btn" data-plan-stage="名校升学规划">定制升学方案</button>
+        </article>
+
+        <article class="loop-card">
+          <div class="loop-card-icon" id="cardIconJiuye"></div>
+          <span class="loop-card-age">22 - 35 岁 · 就业护航</span>
+          <h3>就业 · CAREER</h3>
+          <p>直击央国企校招社招、优质单位上岸与职业转型定位，结合学历背景与岗位需求实现高质量稳定就业。</p>
+          <button type="button" class="loop-card-btn" data-plan-stage="央国企就业规划">定制就业方案</button>
+        </article>
+      </div>
+
+      <footer class="official-footer">
+        <div><strong>指南针教育 COMPASS EDUCATION</strong> · 升学就业有难处 找指南针解难处</div>
+        <div>覆盖年龄段：8–35 岁升学与就业全周期规划服务</div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== 1对1规划预约弹窗 ==================== -->
+  <div class="modal-backdrop" id="planModalBackdrop" aria-hidden="true">
+    <div class="plan-modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <button type="button" class="modal-close" id="closePlanBtn" aria-label="关闭弹窗">×</button>
+      <div id="planFormWrapper">
+        <h3 class="modal-title" id="modalHeading">1对1 升学就业路径规划</h3>
+        <p class="modal-sub">指南针资深规划师为您量身定制 8–35 岁成长落地方案</p>
+
+        <div class="stage-pills" id="stagePills">
+          <button type="button" class="stage-pill-btn active" data-value="名校升学规划">名校升学</button>
+          <button type="button" class="stage-pill-btn" data-value="央国企就业规划">央国企就业</button>
+          <button type="button" class="stage-pill-btn" data-value="教育筑基规划">教育筑基</button>
+        </div>
+
+        <form id="planForm">
+          <div class="form-field">
+            <label for="userStage">当前所处阶段</label>
+            <select id="userStage" required>
+              <option value="中学/高考升学阶段">中学 / 高考升学阶段</option>
+              <option value="本科/考研保研阶段">本科 / 考研保研阶段</option>
+              <option value="应届求职/央国企备考">应届求职 / 央国企备考</option>
+              <option value="职场转型/在职提升（35岁以内）">职场转型 / 在职提升（35岁以内）</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="userName">您的称呼</label>
+            <input type="text" id="userName" placeholder="例如：张同学 / 李家长" required />
+          </div>
+          <div class="form-field">
+            <label for="userPhone">联系电话（用于接收规划评估报告）</label>
+            <input type="tel" id="userPhone" placeholder="请输入 11 位手机号码" pattern="[0-9]{11}" required />
+          </div>
+          <button type="submit" class="modal-submit-btn">立即获取专属规划</button>
+        </form>
+      </div>
+
+      <div class="modal-success" id="planSuccessBox">
+        <svg width="58" height="58" viewBox="0 0 64 64" fill="none" style="margin:0 auto 10px;display:block;">
+          <circle cx="32" cy="32" r="28" fill="#FFFFFF" />
+          <path d="M20 33L28 41L45 24" stroke="#D3420E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <h4 style="font-size:20px;font-weight:800;margin-bottom:6px;">规划申请已提交成功</h4>
+        <p style="font-size:13px;color:rgba(255,255,255,0.92);margin-bottom:18px;">指南针教育规划顾问将在 15 分钟内与您联系，为您提供 1 对 1 升学就业路径诊断。</p>
+        <button type="button" class="modal-submit-btn" id="doneSuccessBtn">返回官网首页</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. 优先加载 images/*.png 透明底高清图，未上传时自动无缝回退内置3D矢量 ====================
+    let uidCounter = 0;
+    function nextUid() {
+      uidCounter += 1;
+      return 'u' + uidCounter;
+    }
+
+    function fallbackShengxueSVG() {
+      const id = nextUid();
+      return `
+        <svg viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sxF_${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#FFF5EC" />
+              <stop offset="100%" stop-color="#E7C9B3" />
+            </linearGradient>
+            <linearGradient id="sxS_${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F5DFCE" />
+              <stop offset="100%" stop-color="#C89B7E" />
+            </linearGradient>
+            <linearGradient id="sxA_${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#BA6436" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#EEAA7C" stop-opacity="0.28" />
+            </linearGradient>
+          </defs>
+          <path d="M52 84 Q72 72 88 88 Q71 92 52 84 Z" fill="#FFFFFF" />
+          <path d="M88 88 Q105 74 122 88 Q104 93 88 88 Z" fill="#F2D9C6" />
+          <path d="M242 68 Q263 55 280 72 Q261 76 242 68 Z" fill="#FFFFFF" />
+          <path d="M280 72 Q298 58 315 72 Q296 78 280 72 Z" fill="#F2D9C6" />
+          <rect x="38" y="242" width="284" height="12" rx="3" fill="url(#sxF_${id})" />
+          <rect x="52" y="232" width="256" height="11" rx="2.5" fill="#FFFFFF" />
+          <rect x="74" y="104" width="212" height="128" rx="3" fill="url(#sxF_${id})" />
+          <path d="M148 232 L148 152 A32 32 0 0 1 212 152 L212 232 Z" fill="url(#sxA_${id})" />
+          <path d="M96 232 L96 172 A19 19 0 0 1 134 172 L134 232 Z" fill="url(#sxA_${id})" />
+          <path d="M226 232 L226 172 A19 19 0 0 1 264 172 L264 232 Z" fill="url(#sxA_${id})" />
+          <path d="M144 232 L144 152 A36 36 0 0 1 216 152 L216 232" fill="none" stroke="#FFFFFF" stroke-width="5" />
+          <rect x="64" y="88" width="232" height="20" rx="3" fill="#FFFFFF" />
+          <rect x="122" y="68" width="116" height="22" rx="3" fill="url(#sxF_${id})" />
+          <rect x="110" y="57" width="140" height="12" rx="3" fill="#FFFFFF" />
+        </svg>
+      `;
+    }
+
+    function fallbackJiuyeSVG() {
+      const id = nextUid();
+      return `
+        <svg viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="jyL_${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E5C5AE" />
+            </linearGradient>
+            <linearGradient id="jyS_${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F2D9C7" />
+              <stop offset="100%" stop-color="#C59678" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="180" cy="242" rx="112" ry="15" fill="url(#jyL_${id})" />
+          <rect x="82" y="136" width="44" height="103" rx="3" fill="url(#jyS_${id})" />
+          <polygon points="228,116 274,130 274,239 228,239" fill="url(#jyS_${id})" />
+          <polygon points="120,92 162,80 162,239 120,239" fill="url(#jyL_${id})" />
+          <polygon points="156,48 206,32 206,239 156,239" fill="#FFFFFF" />
+          <polygon points="206,32 234,52 234,239 206,239" fill="url(#jyS_${id})" />
+          <path d="M68 198 C122 226, 250 214, 290 168" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function fallbackJiaoyuSVG() {
+      const id = nextUid();
+      return `
+        <svg viewBox="0 0 360 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="edG_${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E5C5AE" />
+            </linearGradient>
+            <linearGradient id="edS_${id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F5DFCE" />
+              <stop offset="100%" stop-color="#C89B7E" />
+            </linearGradient>
+          </defs>
+          <path d="M72 196 C114 228, 250 224, 288 182" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M100 246 C105 188, 132 162, 180 162 C228 162, 255 188, 260 246 Z" fill="url(#edG_${id})" />
+          <polygon points="146,164 180,204 214,164 198,160 180,185 162,160" fill="url(#edS_${id})" />
+          <rect x="169" y="138" width="22" height="26" rx="8" fill="url(#edS_${id})" />
+          <ellipse cx="180" cy="112" rx="28" ry="33" fill="#FFFFFF" />
+          <polygon points="180,54 238,75 180,94 122,75" fill="#FFFFFF" />
+          <path d="M148 84 L148 96 C165 104, 195 104, 212 96 L212 84" fill="url(#edS_${id})" />
+          <g transform="translate(0, 6)">
+            <path d="M122 180 L180 191 L180 241 L122 230 Z" fill="#FFFFFF" />
+            <path d="M238 180 L180 191 L180 241 L238 230 Z" fill="url(#edG_${id})" />
+            <text x="209" y="208" text-anchor="middle" font-size="7.6" font-weight="800" fill="#B97B56">ADMISSION</text>
+            <text x="209" y="219" text-anchor="middle" font-size="7.6" font-weight="800" fill="#B97B56">NOTICE</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    const MODULES = {
+      shengxue: {
+        id: 'shengxue',
+        titleCn: '升学',
+        sideEn: 'ACADEMICS',
+        centerKicker: 'EDUCATION PATHWAY',
+        imgPath: 'images/shengxue.png',
+        fallbackSVG: fallbackShengxueSVG
+      },
+      jiuye: {
+        id: 'jiuye',
+        titleCn: '就业',
+        sideEn: 'CAREER',
+        centerKicker: 'CAREER PATHWAY',
+        imgPath: 'images/jiuye.png',
+        fallbackSVG: fallbackJiuyeSVG
+      },
+      jiaoyu: {
+        id: 'jiaoyu',
+        titleCn: '教育',
+        sideEn: 'ACADEMICS',
+        centerKicker: 'ACADEMIC PATHWAY',
+        imgPath: 'images/jiaoyu.png',
+        fallbackSVG: fallbackJiaoyuSVG
+      }
+    };
+
+    // 将目标容器填充为高清透明图，若图片尚未上传则无缝切换至兜底矢量
+    function mountSculptureMedia(container, mod) {
+      container.innerHTML = '';
+      const img = document.createElement('img');
+      img.className = 'sculpture-img';
+      img.alt = mod.titleCn + ' 3D白模雕塑';
+      img.src = mod.imgPath;
+      img.onerror = () => {
+        container.innerHTML = mod.fallbackSVG();
+      };
+      container.appendChild(img);
+    }
+
+    // 初始状态与视频 00:00 完全一致：左=就业，中=升学，右=教育
+    const slotState = {
+      left: 'jiuye',
+      center: 'shengxue',
+      right: 'jiaoyu'
+    };
+
+    let isAnimating = false;
+
+    const leftSlotEl = document.getElementById('leftSlot');
+    const rightSlotEl = document.getElementById('rightSlot');
+    const leftSculptureEl = document.getElementById('leftSculpture');
+    const rightSculptureEl = document.getElementById('rightSculpture');
+    const centerSculptureEl = document.getElementById('centerSculpture');
+    const centerHeadingEl = document.getElementById('centerHeading');
+    const vortexRingEl = document.getElementById('vortexRing');
+
+    function renderAllSlots() {
+      const leftMod = MODULES[slotState.left];
+      const centerMod = MODULES[slotState.center];
+      const rightMod = MODULES[slotState.right];
+
+      mountSculptureMedia(leftSculptureEl, leftMod);
+      document.getElementById('leftTitleCn').textContent = leftMod.titleCn;
+      document.getElementById('leftTitleEn').textContent = leftMod.sideEn;
+
+      document.getElementById('centerKicker').textContent = centerMod.centerKicker;
+      document.getElementById('centerTitleCn').textContent = centerMod.titleCn;
+      mountSculptureMedia(centerSculptureEl, centerMod);
+
+      mountSculptureMedia(rightSculptureEl, rightMod);
+      document.getElementById('rightTitleCn').textContent = rightMod.titleCn;
+      document.getElementById('rightTitleEn').textContent = rightMod.sideEn;
+    }
+
+    // 挂载下方三张闭环卡片图标
+    mountSculptureMedia(document.getElementById('cardIconJiaoyu'), MODULES.jiaoyu);
+    mountSculptureMedia(document.getElementById('cardIconShengxue'), MODULES.shengxue);
+    mountSculptureMedia(document.getElementById('cardIconJiuye'), MODULES.jiuye);
+
+    // 弧线飞行替身动画
+    function createFlyingGhost(sourceEl, startRect, endRect, arcLiftY) {
+      const ghost = document.createElement('div');
+      ghost.className = 'fly-ghost';
+      ghost.style.left = startRect.left + 'px';
+      ghost.style.top = startRect.top + 'px';
+      ghost.style.width = startRect.width + 'px';
+      ghost.style.height = startRect.height + 'px';
+      ghost.innerHTML = sourceEl.innerHTML;
+      document.body.appendChild(ghost);
+
+      const startCenterX = startRect.left + startRect.width / 2;
+      const startCenterY = startRect.top + startRect.height / 2;
+      const endCenterX = endRect.left + endRect.width / 2;
+      const endCenterY = endRect.top + endRect.height / 2;
+
+      const scaleX = endRect.width / startRect.width;
+      const scaleY = endRect.height / startRect.height;
+
+      const midX = (endCenterX - startCenterX) * 0.5;
+      const midY = (endCenterY - startCenterY) * 0.5 + arcLiftY;
+      const midScaleX = (1 + scaleX) * 0.52;
+      const midScaleY = (1 + scaleY) * 0.52;
+
+      const endX = endCenterX - startCenterX;
+      const endY = endCenterY - startCenterY;
+
+      const anim = ghost.animate(
+        [
+          { transform: 'translate3d(0px, 0px, 0) scale(1, 1)', opacity: 1 },
+          { transform: `translate3d(${midX}px, ${midY}px, 0) scale(${midScaleX}, ${midScaleY})`, opacity: 1, offset: 0.5 },
+          { transform: `translate3d(${endX}px, ${endY}px, 0) scale(${scaleX}, ${scaleY})`, opacity: 1 }
+        ],
+        {
+          duration: 620,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        }
+      );
+
+      anim.onfinish = () => ghost.remove();
+    }
+
+    function swapSideWithCenter(sideKey) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const sideSculptureEl = sideKey === 'left' ? leftSculptureEl : rightSculptureEl;
+      const sideBurstEl = document.getElementById(sideKey === 'left' ? 'leftBurst' : 'rightBurst');
+
+      sideBurstEl.classList.remove('bursting');
+      void sideBurstEl.offsetWidth;
+      sideBurstEl.classList.add('bursting');
+
+      vortexRingEl.classList.remove('active');
+      void vortexRingEl.offsetWidth;
+      vortexRingEl.classList.add('active');
+      triggerStreamBurst(sideKey);
+
+      const sideRect = sideSculptureEl.getBoundingClientRect();
+      const centerRect = centerSculptureEl.getBoundingClientRect();
+
+      createFlyingGhost(sideSculptureEl, sideRect, centerRect, -55);
+      createFlyingGhost(centerSculptureEl, centerRect, sideRect, 45);
+
+      sideSculptureEl.classList.add('is-hidden-during-flight');
+      centerSculptureEl.classList.add('is-hidden-during-flight');
+      centerHeadingEl.classList.add('heading-swapping');
+
+      setTimeout(() => {
+        const temp = slotState.center;
+        slotState.center = slotState[sideKey];
+        slotState[sideKey] = temp;
+        renderAllSlots();
+        centerHeadingEl.classList.remove('heading-swapping');
+      }, 280);
+
+      setTimeout(() => {
+        sideSculptureEl.classList.remove('is-hidden-during-flight');
+        centerSculptureEl.classList.remove('is-hidden-during-flight');
+        isAnimating = false;
+      }, 630);
+    }
+
+    leftSlotEl.addEventListener('click', () => swapSideWithCenter('left'));
+    rightSlotEl.addEventListener('click', () => swapSideWithCenter('right'));
+
+    renderAllSlots();
+
+    // ==================== 2. Canvas 浮光星尘粒子与轨道光弧动效 ====================
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let burstArcs = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initParticles() {
+      const count = width < 768 ? 48 : 84;
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.7,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -(Math.random() * 0.45 + 0.14),
+        alpha: Math.random() * 0.7 + 0.25,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function triggerStreamBurst(fromSide) {
+      burstArcs.push({ fromSide, progress: 0 });
+    }
+
+    function drawAmbientArcs(time) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.ellipse(
+        width * 0.5,
+        height * 0.52,
+        width * 0.44,
+        height * 0.24,
+        -0.08 + Math.sin(time * 0.0005) * 0.02,
+        0,
+        Math.PI * 2
+      );
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 238, 215, 0.12)';
+      ctx.beginPath();
+      ctx.ellipse(
+        width * 0.5,
+        height * 0.52,
+        width * 0.32,
+        height * 0.17,
+        0.06,
+        0,
+        Math.PI * 2
+      );
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function animateCanvas(time) {
+      ctx.clearRect(0, 0, width, height);
+      drawAmbientArcs(time);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        const twinkle = 0.65 + 0.35 * Math.sin(time * 0.003 + p.phase);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 253, 248, ${p.alpha * twinkle})`;
+        ctx.fill();
+      }
+
+      for (let i = burstArcs.length - 1; i >= 0; i--) {
+        const arc = burstArcs[i];
+        arc.progress += 0.03;
+        if (arc.progress >= 1) {
+          burstArcs.splice(i, 1);
+          continue;
+        }
+
+        const startX = arc.fromSide === 'left' ? width * 0.24 : width * 0.76;
+        const endX = width * 0.5;
+        const midY = height * 0.54;
+        const opacity = Math.sin(arc.progress * Math.PI) * 0.9;
+
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+        ctx.lineWidth = 4;
+        ctx.shadowColor = '#FFFFFF';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.moveTo(startX, midY);
+        ctx.quadraticCurveTo(
+          (startX + endX) * 0.5,
+          midY - height * 0.16 * Math.sin(arc.progress * Math.PI),
+          endX,
+          midY
+        );
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    resizeCanvas();
+    initParticles();
+    requestAnimationFrame(animateCanvas);
+
+    // ==================== 3. 「立即规划」弹窗控制 ====================
+    const modalBackdrop = document.getElementById('planModalBackdrop');
+    const openPlanBtn = document.getElementById('openPlanBtn');
+    const closePlanBtn = document.getElementById('closePlanBtn');
+    const doneSuccessBtn = document.getElementById('doneSuccessBtn');
+    const planForm = document.getElementById('planForm');
+    const planFormWrapper = document.getElementById('planFormWrapper');
+    const planSuccessBox = document.getElementById('planSuccessBox');
+    const stagePillBtns = document.querySelectorAll('.stage-pill-btn');
+
+    function openPlanModal(presetStage) {
+      if (presetStage) {
+        stagePillBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.value === presetStage);
+        });
+      }
+      planFormWrapper.style.display = 'block';
+      planSuccessBox.style.display = 'none';
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePlanModal() {
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    openPlanBtn.addEventListener('click', () => {
+      const currentCenter = MODULES[slotState.center].titleCn;
+      const mapStage = {
+        '升学': '名校升学规划',
+        '就业': '央国企就业规划',
+        '教育': '教育筑基规划'
+      };
+      openPlanModal(mapStage[currentCenter]);
+    });
+
+    document.querySelectorAll('[data-plan-stage]').forEach((btn) => {
+      btn.addEventListener('click', () => openPlanModal(btn.dataset.planStage));
+    });
+
+    stagePillBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stagePillBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    closePlanBtn.addEventListener('click', closePlanModal);
+    doneSuccessBtn.addEventListener('click', closePlanModal);
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closePlanModal();
+    });
+
+    planForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      planFormWrapper.style.display = 'none';
+      planSuccessBox.style.display = 'block';
+      planForm.reset();
+    });
+  </script>
+</body>
+</html>
